@@ -386,7 +386,7 @@ python autonomous_car/scripts/push_to_pi.py --files autonomous_car/hardware/moto
 Connect via SSH to the onboard environment:
 
 ```bash
-ssh alfin@10.91.16.78  # Password: 123456
+ssh <pi-user>@<pi-ip>
 cd /home/alfin/autonomous_car
 
 # Create and activate virtual environment
@@ -419,7 +419,7 @@ source venv/bin/activate
 python main.py
 ```
 Open any web browser on the local network and navigate to:  
-`http://10.91.16.78:5000` to access the **RoboPilot Mission Cockpit**.
+`http://<pi-ip>:5000` to access the **RoboPilot Mission Cockpit**.
 
 ### 4. Teleoperation Virtual Joystick & Drive Keys
 
@@ -437,11 +437,11 @@ To record driving samples during teleoperation:
 
 ```bash
 # Start recording samples to data/tub/
-curl -X POST http://10.91.16.78:5000/api/pilot/recording \
+curl -X POST http://<pi-ip>:5000/api/pilot/recording \
   -H "Content-Type: application/json" -d '{"enabled":true}'
 
 # Stop recording
-curl -X POST http://10.91.16.78:5000/api/pilot/recording \
+curl -X POST http://<pi-ip>:5000/api/pilot/recording \
   -H "Content-Type: application/json" -d '{"enabled":false}'
 ```
 
